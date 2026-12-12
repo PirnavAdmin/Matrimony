@@ -1,0 +1,154 @@
+/* dashboard.css - layout for the Admin and Support areas (sidebar + tables + stat cards).
+   Works together with site.css (colour tokens such as --th-wine are defined there). */
+
+body.th-dash {
+  background: var(--th-ivory, #fbf7f0);
+  color: var(--th-ink, #2b2326);
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+/* The sidebar itself (position, colours, links) is styled in site.css next to layout.js,
+   which draws it. This file only styles the main area, stat cards and tables. */
+
+/* ---------- Main area ---------- */
+.th-dash-main {
+  padding: 2rem 2.25rem 3rem;
+  min-height: 100vh;
+}
+.th-dash-main h1 {
+  font-family: "Playfair Display", Georgia, serif;
+  color: var(--th-wine, #6d1a36);
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+.th-dash-main .th-subtitle {
+  color: #6b6065;
+  margin-bottom: 1.5rem;
+}
+
+/* Small screens: less padding (site.css moves the sidebar to the top) */
+@media (max-width: 991.98px) {
+  .th-dash-main {
+    padding: 1.25rem 1rem 2rem;
+  }
+}
+
+/* ---------- Stat cards ---------- */
+.th-stat {
+  background: #fff;
+  border: 1px solid rgba(109, 26, 54, 0.1);
+  border-top: 3px solid var(--th-gold, #c9a24a);
+  border-radius: 0.75rem;
+  padding: 1rem 1.15rem;
+  box-shadow: 0 2px 8px rgba(43, 35, 38, 0.05);
+  height: 100%;
+}
+.th-stat .th-stat-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b6065;
+}
+.th-stat .th-stat-value {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 1.9rem;
+  color: var(--th-wine, #6d1a36);
+  line-height: 1.2;
+}
+
+/* ---------- Panels, tables, filters ---------- */
+.th-panel {
+  background: #fff;
+  border: 1px solid rgba(109, 26, 54, 0.1);
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  box-shadow: 0 2px 8px rgba(43, 35, 38, 0.05);
+}
+.th-panel h2 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--th-wine-dark, #4a0f24);
+  margin-bottom: 0.75rem;
+}
+.th-table {
+  margin-bottom: 0;
+}
+.th-table thead th {
+  background: var(--th-gold-soft, #f3e6c4);
+  color: var(--th-wine-dark, #4a0f24);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 0;
+  white-space: nowrap;
+}
+.th-table td {
+  vertical-align: middle;
+}
+.th-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+.th-filters .form-control,
+.th-filters .form-select {
+  min-width: 150px;
+}
+
+/* ---------- Status pills ---------- */
+.th-pill {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: #e9e4e6;
+  color: #4a4045;
+  white-space: nowrap;
+}
+.th-pill-success,
+.th-pill-active,
+.th-pill-resolved { background: #d9f0e1; color: #14602f; }
+.th-pill-failed,
+.th-pill-blocked,
+.th-pill-locked { background: #f8d9dd; color: #8a1c2b; }
+.th-pill-pending,
+.th-pill-open { background: #fdf0c9; color: #7a5a00; }
+.th-pill-inprogress { background: #d8e6f8; color: #174a8b; }
+.th-pill-refunded,
+.th-pill-closed,
+.th-pill-cancelled { background: #e3dfe1; color: #4a4045; }
+.th-pill-admin { background: #ead3dc; color: var(--th-wine-dark, #4a0f24); }
+.th-pill-support { background: #e5ddf3; color: #46307a; }
+
+/* ---------- Ticket thread ---------- */
+.th-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.th-msg {
+  max-width: 85%;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.75rem;
+  background: #f4eff1;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.th-msg.th-msg-staff {
+  align-self: flex-end;
+  background: var(--th-gold-soft, #f3e6c4);
+}
+.th-msg .th-msg-meta {
+  font-size: 0.75rem;
+  color: #6b6065;
+  margin-bottom: 0.2rem;
+}
+
+.th-empty {
+  text-align: center;
+  color: #6b6065;
+  padding: 1.5rem 0;
+}
