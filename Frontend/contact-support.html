@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact support · Two Hearts</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="css/site.css" rel="stylesheet">
+</head>
+<body data-page="contact-support">
+  <div id="navbar"></div>
+
+  <main class="container">
+    <div class="text-center mb-4">
+      <h1 class="page-title mb-1">Contact support</h1>
+      <p class="text-muted">Locked out, blocked or forgot your password? You do not need to log in to reach us.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body p-4">
+          <h2 class="h4 mb-3">Send us a message</h2>
+          <div id="newAlert"></div>
+          <div id="newResult"></div>
+          <form id="newForm" novalidate>
+            <div class="mb-3">
+              <label for="name" class="form-label">Your name</label>
+              <input type="text" id="name" class="form-control" maxlength="100" autocomplete="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Your email</label>
+              <input type="email" id="email" class="form-control" maxlength="150" autocomplete="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="category" class="form-label">Category</label>
+              <select id="category" class="form-select">
+                <option>Login</option>
+                <option>Payment</option>
+                <option>Profile</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" id="subject" class="form-control" maxlength="150" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea id="message" class="form-control" rows="5" maxlength="2000" required></textarea>
+            </div>
+            <button type="submit" id="newBtn" class="btn btn-primary w-100">Send message</button>
+          </form>
+        </div></div>
+      </div>
+
+      <div class="col-12 col-lg-6">
+        <div class="card h-100"><div class="card-body p-4">
+          <h2 class="h4 mb-3">Check my ticket</h2>
+          <p class="small text-muted">Enter the reference and access code you were given when you sent your message.</p>
+          <div id="lookupAlert"></div>
+          <form id="lookupForm" novalidate>
+            <div class="mb-3">
+              <label for="lookupReference" class="form-label">Reference (for example TK-000123)</label>
+              <input type="text" id="lookupReference" class="form-control" maxlength="12" autocomplete="off" required>
+            </div>
+            <div class="mb-3">
+              <label for="lookupEmail" class="form-label">Email</label>
+              <input type="email" id="lookupEmail" class="form-control" maxlength="150" required>
+            </div>
+            <div class="mb-3">
+              <label for="lookupCode" class="form-label">Access code</label>
+              <input type="text" id="lookupCode" class="form-control" maxlength="6" autocomplete="off" required>
+            </div>
+            <button type="submit" id="lookupBtn" class="btn btn-outline-primary w-100">Check my ticket</button>
+          </form>
+          <div id="threadBox" class="mt-4" aria-live="polite"></div>
+        </div></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/contact-support.js"></script>
+</body>
+</html>
