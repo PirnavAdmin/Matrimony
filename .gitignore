@@ -1,1 +1,10 @@
-.vs/, bin/, obj/, and *.user
+@"
+.vs/
+bin/
+obj/
+*.user
+
+# Uploaded profile photos are user data, not source code.
+Backend/MatrimonyAPI/wwwroot/uploads/photos/*
+!Backend/MatrimonyAPI/wwwroot/uploads/photos/.gitkeep
+"@ | Set-Content -Encoding utf8 .gitignore
