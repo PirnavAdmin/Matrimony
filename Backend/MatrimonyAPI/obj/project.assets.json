@@ -83,23 +83,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ADMIN\\.nuget\\packages\\": {},
+    "C:\\Users\\ADMMIN\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ADMIN\\source\\repos\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
+      "projectUniqueName": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
       "projectName": "MatrimonyAPI",
-      "projectPath": "C:\\Users\\ADMIN\\source\\repos\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
-      "packagesPath": "C:\\Users\\ADMIN\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ADMIN\\source\\repos\\Matrimony\\Backend\\MatrimonyAPI\\obj\\",
+      "projectPath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
+      "packagesPath": "C:\\Users\\ADMMIN\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\Matrimony\\Backend\\MatrimonyAPI\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\ADMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\ADMMIN\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
