@@ -1,1 +1,12 @@
-.vs/, bin/, obj/, and *.user
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
