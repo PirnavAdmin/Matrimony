@@ -1,0 +1,26 @@
+@host = https://localhost:7274
+@token = PASTE_TOKEN_HERE
+
+### Register a new user
+POST {{host}}/api/auth/register
+Content-Type: application/json
+
+{
+  "fullName": "Ravi Kumar",
+  "email": "ravi@example.com",
+  "password": "Ravi@1234",
+  "confirmPassword": "Ravi@1234"
+}
+
+### Login (copy "token" from the response into @token above)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ravi@example.com",
+  "password": "Ravi@1234"
+}
+
+### Current user (needs the token)
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
