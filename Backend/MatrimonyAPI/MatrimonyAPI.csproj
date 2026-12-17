@@ -10,4 +10,11 @@
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOs\Tickets\" />
+    <Folder Include="DTOs\Profile\" />
+    <Folder Include="DTOs\Plans\" />
+    <Folder Include="Http\" />
+  </ItemGroup>
+
 </Project>
