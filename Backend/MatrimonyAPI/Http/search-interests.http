@@ -1,0 +1,38 @@
+@host = https://localhost:7274
+# Paste the token from POST /api/auth/login (without the word Bearer)
+@token = PASTE_TOKEN_HERE
+
+### Search everyone (page 1)
+GET {{host}}/api/search
+Authorization: Bearer {{token}}
+
+### Search with filters
+GET {{host}}/api/search?minAge=22&maxAge=30&gender=Female&city=Hyd&education=B.Tech&profession=Engineer&pageNumber=1&pageSize=10
+Authorization: Bearer {{token}}
+
+### Search error: minAge greater than maxAge (400)
+GET {{host}}/api/search?minAge=40&maxAge=30
+Authorization: Bearer {{token}}
+
+### Send interest (201)
+POST {{host}}/api/interests
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "receiverUserId": 2, "message": "Hello!" }
+
+### Interests I received (optional status)
+GET {{host}}/api/interests/received?status=Pending
+Authorization: Bearer {{token}}
+
+### Interests I sent
+GET {{host}}/api/interests/sent
+Authorization: Bearer {{token}}
+
+### Accept interest 1 (as the receiver)
+PUT {{host}}/api/interests/1/accept
+Authorization: Bearer {{token}}
+
+### Reject interest 1 (as the receiver)
+PUT {{host}}/api/interests/1/reject
+Authorization: Bearer {{token}}
