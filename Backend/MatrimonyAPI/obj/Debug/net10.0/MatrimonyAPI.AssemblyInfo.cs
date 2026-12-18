@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MatrimonyAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3c27506b932373e7baace69017318c1d90d3266a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f559d97779ee4e6b29d2ba6ba93bb6529b40bb56")]
 [assembly: System.Reflection.AssemblyProductAttribute("MatrimonyAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MatrimonyAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
