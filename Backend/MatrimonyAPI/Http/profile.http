@@ -1,0 +1,71 @@
+﻿@host = https://localhost:7274
+# Paste the token from POST /api/auth/login (without the word Bearer)
+@token = PASTE_YOUR_TOKEN_HERE
+
+### Get my profile
+GET {{host}}/api/profiles/me
+Authorization: Bearer {{token}}
+
+### Create my profile
+POST {{host}}/api/profiles
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "gender": "Male",
+  "dateOfBirth": "1998-05-20",
+  "religion": "Hindu",
+  "caste": null,
+  "motherTongue": "Telugu",
+  "maritalStatus": "Never Married",
+  "heightCm": 175,
+  "location": "Hyderabad",
+  "education": "B.Tech",
+  "profession": "Software Engineer",
+  "annualIncome": "8-10 LPA",
+  "fatherName": null,
+  "motherName": null,
+  "siblingsCount": 1,
+  "familyType": "Nuclear",
+  "aboutMe": "I enjoy cricket and travelling."
+}
+
+### Update my profile
+PUT {{host}}/api/profiles/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "gender": "Male",
+  "dateOfBirth": "1998-05-20",
+  "religion": "Hindu",
+  "caste": null,
+  "motherTongue": "Telugu",
+  "maritalStatus": "Never Married",
+  "heightCm": 176,
+  "location": "Bengaluru",
+  "education": "B.Tech",
+  "profession": "Software Engineer",
+  "annualIncome": "10-12 LPA",
+  "fatherName": null,
+  "motherName": null,
+  "siblingsCount": 1,
+  "familyType": "Nuclear",
+  "aboutMe": "Updated text."
+}
+
+### Get another profile by id
+GET {{host}}/api/profiles/1
+Authorization: Bearer {{token}}
+
+### Upload photo (change the file path to a real .jpg or .png on your PC)
+POST {{host}}/api/profiles/me/photo
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=MyBoundary
+
+--MyBoundary
+Content-Disposition: form-data; name="photo"; filename="me.jpg"
+Content-Type: image/jpeg
+
+< C:\Photos\me.jpg
+--MyBoundary--
