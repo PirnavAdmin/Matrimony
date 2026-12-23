@@ -43,7 +43,10 @@ builder.Services.AddSwaggerGen(options =>
 //    The connection string is in appsettings.json.
 // ---------------------------------------------------------------
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => sqlOptions.EnableRetryOnFailure()
+    ));
 
 // ---------------------------------------------------------------
 // 4. JWT authentication: checks the token sent by the frontend

@@ -10,3 +10,7 @@
 **/obj/
 *.user
 *.suo
+
+bin/
+obj/
+.vs/
