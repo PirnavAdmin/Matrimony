@@ -4,7 +4,7 @@
 // When the site is opened with VS Code Live Server (port 5500) the API is on a
 // different address, so we need the full URL. When the API itself serves the
 // site, a relative URL ("") is enough.
-const API_BASE = (location.port === "5500") ? "https://localhost:7274" : "";
+const API_BASE = (location.port === "5500" || location.port === "5173") ? "https://localhost:7274" : "";
 
 // SITE_ROOT = address of the site's top folder (the one that holds login.html).
 // We work it out from the address of THIS script (js/api.js), so pages that live
