@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "F5bwkNp7aa0=",
+  "dgSpecHash": "3xF6qDsZNeY=",
   "success": true,
-  "projectFilePath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
+  "projectFilePath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\ADMMIN\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\ADMMIN\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",
@@ -44,6 +44,7 @@
     "C:\\Users\\ADMMIN\\.nuget\\packages\\microsoft.visualstudio.solutionpersistence\\1.0.52\\microsoft.visualstudio.solutionpersistence.1.0.52.nupkg.sha512",
     "C:\\Users\\ADMMIN\\.nuget\\packages\\mono.texttemplating\\3.0.0\\mono.texttemplating.3.0.0.nupkg.sha512",
     "C:\\Users\\ADMMIN\\.nuget\\packages\\newtonsoft.json\\13.0.4\\newtonsoft.json.13.0.4.nupkg.sha512",
+    "C:\\Users\\ADMMIN\\.nuget\\packages\\scalar.aspnetcore\\3.5.2\\scalar.aspnetcore.3.5.2.nupkg.sha512",
     "C:\\Users\\ADMMIN\\.nuget\\packages\\swashbuckle.aspnetcore\\11.0.1\\swashbuckle.aspnetcore.11.0.1.nupkg.sha512",
     "C:\\Users\\ADMMIN\\.nuget\\packages\\swashbuckle.aspnetcore.swagger\\11.0.1\\swashbuckle.aspnetcore.swagger.11.0.1.nupkg.sha512",
     "C:\\Users\\ADMMIN\\.nuget\\packages\\swashbuckle.aspnetcore.swaggergen\\11.0.1\\swashbuckle.aspnetcore.swaggergen.11.0.1.nupkg.sha512",
@@ -67,9 +68,9 @@
       "code": "NU1903",
       "level": "Warning",
       "message": "Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg",
-      "projectPath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
+      "projectPath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\Matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
+      "filePath": "C:\\Users\\ADMMIN\\OneDrive\\Documents\\GitHub\\matrimony\\Backend\\MatrimonyAPI\\MatrimonyAPI.csproj",
       "libraryId": "Microsoft.Bcl.Cryptography",
       "targetGraphs": [
         "net10.0"
