@@ -101,6 +101,8 @@ try {
     finally { Pop-Location }
 
     Write-Host "`nSetup finished. To start the site:" -ForegroundColor Green
+    Write-Host 'If dotnet is not recognized in this terminal, restart PowerShell/VS Code or refresh PATH with:'
+    Write-Host '  $env:Path = [Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [Environment]::GetEnvironmentVariable("Path","User")'
     Write-Host '  cd Backend\MatrimonyAPI'
     Write-Host '  dotnet run --launch-profile https'
     Write-Host 'Then open https://localhost:7274/'
