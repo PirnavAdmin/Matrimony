@@ -12,6 +12,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $apiFolder = Join-Path $PSScriptRoot 'Backend\MatrimonyAPI'
+$apiProject = Join-Path $apiFolder 'MatrimonyAPI.csproj'
 $sqlService = 'MSSQL$SQLEXPRESS'
 
 function Write-Step($text) {
@@ -92,7 +93,7 @@ try {
     Write-Step 'Database'
     Push-Location $apiFolder
     try {
-        dotnet ef database update
+        dotnet ef database update --project $apiProject --startup-project $apiProject
         if ($LASTEXITCODE -ne 0) {
             throw 'Could not build the project or update the database. If the site is running, stop it with Ctrl+C and run setup again.'
         }
