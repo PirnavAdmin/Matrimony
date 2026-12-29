@@ -1,0 +1,13 @@
+@echo off
+echo Starting Backend API...
+start "Matrimony Backend" cmd /k "cd /d %~dp0Backend\MatrimonyAPI && dotnet run --launch-profile https"
+
+echo Waiting for Backend to start...
+timeout /t 5 /nobreak >nul
+
+echo Starting React Frontend...
+start "Matrimony Frontend" cmd /k "cd /d %~dp0Frontend && npm run dev"
+
+echo Opening Website in Browser...
+timeout /t 4 /nobreak >nul
+start http://localhost:5173

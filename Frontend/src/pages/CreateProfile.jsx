@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Heart, User, MapPin, Briefcase, GraduationCap } from "lucide-react";
+import { Heart, User, MapPin, Briefcase, GraduationCap, Camera, ArrowLeft } from "lucide-react";
 import api from "../api/api";
 
 // Frontend height string <-> Backend HeightCm (int) conversion
@@ -19,6 +19,55 @@ const HEIGHT_TO_CM = {
 const CM_TO_HEIGHT = Object.fromEntries(
   Object.entries(HEIGHT_TO_CM).map(([label, cm]) => [cm, label])
 );
+
+const INDIAN_STATES = [
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chhattisgarh",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal",
+  "Andaman and Nicobar Islands",
+  "Chandigarh",
+  "Dadra and Nagar Haveli and Daman and Diu",
+  "Delhi",
+  "Jammu and Kashmir",
+  "Ladakh",
+  "Lakshadweep",
+  "Puducherry",
+];
+
+const API_ORIGIN = "https://localhost:7274";
+
+const resolvePhotoUrl = (url) => {
+  if (!url) return "";
+  if (url.startsWith("http") || url.startsWith("blob:") || url.startsWith("data:")) {
+    return url;
+  }
+  return `${API_ORIGIN}${url.startsWith("/") ? "" : "/"}${url}`;
+};
 
 function CreateProfile() {
   const navigate = useNavigate();
@@ -39,13 +88,14 @@ function CreateProfile() {
     about: "",
   });
 
+  const [photoFile, setPhotoFile] = useState(null);
+  const [photoPreview, setPhotoPreview] = useState("");
   const [isExistingProfile, setIsExistingProfile] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Page open avvagane database nundi existing profile fetch cheyadam
   useEffect(() => {
     const loadMyProfile = async () => {
       try {
@@ -53,7 +103,6 @@ function CreateProfile() {
         const res = await api.get("/profiles/me");
         const data = res.data;
 
-        // "City, State, Country" string ni split chestunnam
         const parts = (data.location || "").split(",").map((p) => p.trim());
         const city = parts[0] || "";
         const state = parts[1] || "";
@@ -75,10 +124,13 @@ function CreateProfile() {
           about: data.aboutMe || "",
         });
 
+        if (data.photoUrl) {
+          setPhotoPreview(resolvePhotoUrl(data.photoUrl));
+        }
+
         setIsExistingProfile(true);
         localStorage.setItem("twoheartsProfile", JSON.stringify(data));
       } catch (err) {
-        // 404 ante user ki inka profile ledu — normal create mode
         if (err.response?.status !== 404) {
           console.error("Failed to load profile:", err);
         }
@@ -95,6 +147,27 @@ function CreateProfile() {
       ...profile,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const handlePhotoChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
+  };
+
+  const uploadPhoto = async () => {
+    if (!photoFile) return null;
+
+    const formData = new FormData();
+    formData.append("Photo", photoFile);
+
+    const res = await api.post("/profiles/me/photo", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+    return res.data;
   };
 
   const handleSubmit = async (e) => {
@@ -129,12 +202,22 @@ function CreateProfile() {
     try {
       setLoading(true);
 
-      // Existing profile unte PUT /api/profiles/me, lekapothe POST /api/profiles
       const response = isExistingProfile
         ? await api.put("/profiles/me", payload)
         : await api.post("/profiles", payload);
 
-      localStorage.setItem("twoheartsProfile", JSON.stringify(response.data));
+      let updatedProfile = response.data;
+
+      if (photoFile) {
+        const photoRes = await uploadPhoto();
+        if (photoRes?.photoUrl) {
+          updatedProfile = { ...updatedProfile, photoUrl: photoRes.photoUrl };
+          setPhotoPreview(resolvePhotoUrl(photoRes.photoUrl));
+        }
+        setPhotoFile(null);
+      }
+
+      localStorage.setItem("twoheartsProfile", JSON.stringify(updatedProfile));
 
       if (isExistingProfile) {
         setSuccess("Profile updated successfully!");
@@ -157,10 +240,33 @@ function CreateProfile() {
     <div className="profile-page">
 
       <header className="profile-header">
-        <Link to="/" className="profile-logo">
-          <Heart fill="#e84c78" color="#e84c78" />
-          TwoHearts
-        </Link>
+        <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+          <Link to="/" className="profile-logo">
+            <Heart fill="#e84c78" color="#e84c78" />
+            TwoHearts
+          </Link>
+
+          {isExistingProfile && (
+            <button
+              type="button"
+              onClick={() => navigate("/dashboard")}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                background: "transparent",
+                border: "1px solid #e84c78",
+                color: "#e84c78",
+                padding: "6px 12px",
+                borderRadius: "6px",
+                cursor: "pointer",
+                fontWeight: "500",
+              }}
+            >
+              <ArrowLeft size={16} /> Back to Dashboard
+            </button>
+          )}
+        </div>
 
         <span>{isExistingProfile ? "My Profile" : "Step 2 of 3"}</span>
       </header>
@@ -180,6 +286,51 @@ function CreateProfile() {
           <p>Loading your profile...</p>
         ) : (
           <form onSubmit={handleSubmit}>
+
+            <h3><Camera size={20} /> Profile Photo</h3>
+
+            <div className="profile-grid" style={{ alignItems: "center", marginBottom: "20px" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                {photoPreview ? (
+                  <img
+                    src={photoPreview}
+                    alt="Profile preview"
+                    style={{
+                      width: "96px",
+                      height: "96px",
+                      borderRadius: "50%",
+                      objectFit: "cover",
+                      border: "2px solid #e84c78",
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "96px",
+                      height: "96px",
+                      borderRadius: "50%",
+                      background: "#f4e6ea",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "#e84c78",
+                    }}
+                  >
+                    <User size={40} />
+                  </div>
+                )}
+
+                <div className="form-group">
+                  <label htmlFor="profilePhoto">Upload Photo</label>
+                  <input
+                    id="profilePhoto"
+                    type="file"
+                    accept="image/*"
+                    onChange={handlePhotoChange}
+                  />
+                </div>
+              </div>
+            </div>
 
             <h3><User size={20} /> Personal Information</h3>
 
@@ -314,12 +465,14 @@ function CreateProfile() {
 
               <div className="form-group">
                 <label>State</label>
-                <input
-                  name="state"
-                  placeholder="Enter state"
-                  value={profile.state}
-                  onChange={handleChange}
-                />
+                <select name="state" value={profile.state} onChange={handleChange}>
+                  <option value="">Select State</option>
+                  {INDIAN_STATES.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
               </div>
 
               <div className="form-group">

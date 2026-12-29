@@ -1,6 +1,6 @@
-
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 
+import AppLayout from "./components/AppLayout";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -22,29 +22,32 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* Public Pages (No Sidebar) */}
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/create-profile" element={<CreateProfile />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/matches" element={<Matches />} />
-        <Route path="/messages" element={<Messages />} />
-        <Route path="/notifications" element={<Notifications />} />
         <Route path="/membership-plans" element={<MembershipPlans />} />
-        <Route path="/settings" element={<Settings />} />
 
-{/* Admin Login */}
-<Route path="/admin/login" element={<AdminLogin />} />
+        {/* User Pages with Fixed Left Sidebar */}
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/create-profile" element={<CreateProfile />} />
+          <Route path="/matches" element={<Matches />} />
+          <Route path="/messages" element={<Messages />} />
+          <Route path="/notifications" element={<Notifications />} />
+          <Route path="/settings" element={<Settings />} />
+        </Route>
 
-{/* Protected Admin Routes */}
-<Route element={<ProtectedAdminRoute />}>
-  <Route path="/admin" element={<AdminDashboard />} />
-  <Route path="/admin/users" element={<ManageUsers />} />
-  <Route path="/admin/profiles" element={<ManageProfiles />} />
-  <Route path="/admin/settings" element={<AdminSettings />} />
-</Route>
+        {/* Admin Login */}
+        <Route path="/admin/login" element={<AdminLogin />} />
 
-        
+        {/* Protected Admin Routes */}
+        <Route element={<ProtectedAdminRoute />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/users" element={<ManageUsers />} />
+          <Route path="/admin/profiles" element={<ManageProfiles />} />
+          <Route path="/admin/settings" element={<AdminSettings />} />
+        </Route>
 
         {/* 404 Page */}
         <Route

@@ -105,10 +105,19 @@ function Register() {
       });
 
       const data = response.data;
+      let token = data.token;
 
-      // Backend nundi token vasthe save chestunnam
-      if (data.token) {
-        localStorage.setItem("token", data.token);
+      // Register response lo token lekapothe, automatic ga login call chesi token teeskuntam
+      if (!token) {
+        const loginRes = await api.post("/auth/login", {
+          email: formData.email.trim(),
+          password: formData.password,
+        });
+        token = loginRes.data.token;
+      }
+
+      if (token) {
+        localStorage.setItem("token", token);
       }
 
       // Frontend lo migatha pages kosam extra fields save chesi unchutunnam
